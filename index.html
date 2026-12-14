@@ -519,7 +519,9 @@
     .stack{perspective:none;padding-bottom:10vh}
     .folder{position:relative;top:auto;height:auto;padding-top:var(--tab-h);will-change:auto;transform:none!important;pointer-events:auto;cursor:pointer}
     .folder .glass{-webkit-backdrop-filter:none;backdrop-filter:none}   /* tinted cards are opaque: the blur was invisible but costly */
-    .inner{position:relative;inset:auto;opacity:1}
+    .inner{position:relative;inset:auto;opacity:1;display:block}          /* plain block flow: Safari widened the grid column from the frame's aspect-ratio */
+    .rim g{display:none}                                                 /* Safari drew the SVG blur shadow as a hard light band between cards */
+    .folder{filter:drop-shadow(0 14px 18px rgba(20,45,80,.14))}
     .stack .copy > *,.stack .phones{transform:none}
     .gap{height:28px} .gap.hold{height:0}
     /* artwork keeps the desktop frame's proportions, so every phone is a scaled copy of its desktop self (sizes in cqw of the frame) */
@@ -2413,7 +2415,8 @@
       // where it parks once you scroll — measured from the top of the page, so a reload mid-page can't park it off-screen
       const small = innerWidth < 768, park = innerHeight - (small ? 16 : 24) - h;
       if (pin === null) pin = Math.min(natural + scrollY, park);
-      let top = Math.max(Math.min(natural, park), pin);
+      let top = small ? (scrollY > 8 ? park : Math.min(natural, park))   // phones: rest on the photo card at the very top, then park at the bottom
+                      : Math.max(Math.min(natural, park), pin);
       nav.style.setProperty('--nav-top', top.toFixed(1) + 'px');
       // how much room the parked bar takes at the bottom of the screen (the footer's link block sits above it on tablets and phones)
       document.documentElement.style.setProperty('--nav-clear', (innerHeight - top).toFixed(1) + 'px');
