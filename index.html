@@ -1365,6 +1365,7 @@
   }
   function dropSounds(simT){
     const from = lastSimT; lastSimT = simT;
+    return;                                            // keys dropping in as you scroll stay silent: sounds only follow taps and drags
     if (simT <= from || simT - from > 1.5) return;     // forward only, and not on big jumps (reloads, resizes)
     if (popTimes.some(pt => pt > from && pt <= simT)) popSound();
     const due = [];
@@ -2095,8 +2096,8 @@
 
       // sound cues on dock / undock (with hysteresis so it never chatters)
       if (!first && i > 0) {
-        if (!st.docked && raw[i] > 0.985) { st.docked = true; sound.dock(i, Math.abs(vel)); }
-        else if (st.docked && raw[i] < 0.9) { st.docked = false; sound.lift(i, Math.abs(vel)); }
+        if (!st.docked && raw[i] > 0.985) st.docked = true;        // no sound on scroll: sounds only follow taps and clicks
+        else if (st.docked && raw[i] < 0.9) st.docked = false;
       } else if (first) st.docked = raw[i] > 0.985;
     });
     first = false;
@@ -2337,7 +2338,7 @@
     // beliefs only chimes on phones: on bigger screens its cards deal out with their own paper sound
     const secs = [['#about', 0], ['.hero', 3], ['#tech .tech-pin', 7], ['#next', 10, '(max-width: 720px)'], ['#contact', 15]];
     const armed = new Map();
-    const chime = el => { if (el.dataset.mq && !matchMedia(el.dataset.mq).matches) return; if (!document.body.classList.contains('pre')) sound.play('arrival', { semitones: +el.dataset.semi, volume: .8 }); };
+    const chime = () => {};   // sections no longer chime as you scroll: sounds only follow taps and clicks
     const watch = e => {
       if (e.isIntersecting && armed.get(e.target) !== false) { armed.set(e.target, false); chime(e.target); }
       else if (!e.isIntersecting) armed.set(e.target, true);
@@ -2447,23 +2448,24 @@
   }
 
   // ---------- small UI sounds: tab pills, folder tabs, skill-key presses ----------
+  // mouse/pen: press on down, release on up. touch: both play on the tap itself, so a scroll that starts on a tab stays silent
+  const tapSounds = el => {
+    el.addEventListener('pointerdown', e => { el._pt = e.pointerType; if (e.pointerType !== 'touch') sound.play('press'); });
+    el.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') sound.play('release'); });
+    el.addEventListener('click', () => { if (el._pt === 'touch') { sound.play('press'); setTimeout(() => sound.play('release'), 70); } el._pt = null; });
+  };
   document.querySelectorAll('.ac-tabs a, .tab-label, .rail i').forEach(el => {
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sound.hoverCue('pulse', { volume: .7 }); });
-    el.addEventListener('pointerdown', () => sound.play('press'));
-    el.addEventListener('pointerup', () => sound.play('release'));
+    tapSounds(el);
   });
-  document.querySelectorAll('#kb3d .lbl').forEach(el => {
-    el.addEventListener('pointerdown', () => sound.play('press'));
-    el.addEventListener('pointerup', () => sound.play('release'));
-  });
+  document.querySelectorAll('#kb3d .lbl').forEach(tapSounds);
   // ---------- more UI sounds: buttons and footer links, about details, belief notes (the visuals section stays silent) ----------
   {
     const mouse = e => e.pointerType === 'mouse';
     // buttons and links: the same soft hover pulse and click as the nav pills
     document.querySelectorAll('.cta, .ct-social a').forEach(el => {
       el.addEventListener('pointerenter', e => { if (mouse(e)) sound.hoverCue('pulse', { volume: .7 }); });
-      el.addEventListener('pointerdown', () => sound.play('press'));
-      el.addEventListener('pointerup', () => sound.play('release'));
+      tapSounds(el);
     });
     // about: a blue name (or its icon) opening its detail rises, closing falls
     // (runs after the toggle, so aria-expanded already shows the new state)
@@ -2527,7 +2529,7 @@
       const len = SONGS[b.song](t, b.f * R(.95, 1.05), out);
       setTimeout(() => { try { out.disconnect(); lp.disconnect(); } catch (e) {} }, (len + 1) * 1000);
     }
-    const loop = () => { clearTimeout(timer); if (!inView) return; sing(); timer = setTimeout(loop, R(1800, 4800)); };
+    const loop = () => { clearTimeout(timer); };   // birdsong switched off: no sounds while scrolling, only on taps
     const fade = to => { if (!c) return; const g = master.gain, t = c.currentTime; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else g.cancelScheduledValues(t); g.setTargetAtTime(to, t, .35); };   // ~1s glide
     new IntersectionObserver(es => es.forEach(e => {
       inView = e.isIntersecting;
