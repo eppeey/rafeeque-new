@@ -690,9 +690,12 @@
   @media (max-width:767px){ .contact > .ct-corner{left:20px;max-width:calc(100% - 40px)} }
   /* repeat visits in the same session skip the greeting */
   .loader.quick .loader-word{display:none}
+  /* coming back (e.g. from a case study) in the same session: no loader at all */
+  .rf-back .loader{display:none}
 </style>
 </head>
 <body class="pre">
+<script>try{if(sessionStorage.getItem('rf-intro')==='1')document.documentElement.classList.add('rf-back')}catch(e){}</script>
 <div class="loader" id="loader" aria-hidden="true"><div class="loader-in"><div class="loader-word"><span lang="en" style="--i:0">Hello.</span><span lang="hi" style="--i:1">नमस्ते.</span><span lang="ml" style="--i:2">നമസ്കാരം.</span><span lang="ta" style="--i:3">வணக்கம்.</span><span lang="kn" style="--i:4">ನಮಸ್ಕಾರ.</span><span lang="ar" dir="rtl" style="--i:5">مرحبا.</span></div>
   <div class="loader-pill"><span class="loader-bar"><i id="ld-bar"></i></span><span id="ld-pct">0%</span></div></div></div>
 <div class="sky" aria-hidden="true"><div class="clouds"><i class="cloud c" style="top:22%;width:24vw;--dur:260s;--delay:-26s;opacity:1;filter:blur(0px)"></i><i class="cloud a flip" style="top:12%;width:17vw;--dur:300s;--delay:-165s;opacity:0.95;filter:blur(0px)"></i><i class="cloud b" style="top:8%;width:8vw;--dur:380s;--delay:-114s;opacity:0.85;filter:blur(0.5px)"></i><i class="cloud a" style="top:46%;width:20vw;--dur:240s;--delay:-192s;opacity:1;filter:blur(0px)"></i><i class="cloud b flip" style="top:34%;width:7vw;--dur:420s;--delay:-286s;opacity:0.8;filter:blur(0.8px)"></i><i class="cloud c flip" style="top:62%;width:28vw;--dur:220s;--delay:-88s;opacity:1;filter:blur(0px)"></i><i class="cloud b" style="top:18%;width:6vw;--dur:460s;--delay:-414s;opacity:0.7;filter:blur(1.2px)"></i><i class="cloud a flip" style="top:74%;width:15vw;--dur:280s;--delay:-56s;opacity:0.9;filter:blur(0.4px)"></i><i class="cloud c" style="top:4%;width:13vw;--dur:340s;--delay:-255s;opacity:0.85;filter:blur(0.6px)"></i><i class="cloud b flip" style="top:56%;width:9vw;--dur:360s;--delay:-18s;opacity:0.85;filter:blur(0.4px)"></i><i class="cloud c" style="top:30%;width:18vw;--dur:300s;--delay:-186s;opacity:0.95;filter:blur(0.3px)"></i><i class="cloud a flip" style="top:6%;width:11vw;--dur:360s;--delay:-54s;opacity:0.85;filter:blur(0.6px)"></i><i class="cloud b" style="top:40%;width:6vw;--dur:400s;--delay:-180s;opacity:0.75;filter:blur(1px)"></i><i class="cloud a" style="top:84%;width:22vw;--dur:250s;--delay:-145s;opacity:1;filter:blur(0px)"></i></div></div>
@@ -1365,7 +1368,6 @@
   }
   function dropSounds(simT){
     const from = lastSimT; lastSimT = simT;
-    return;                                            // keys dropping in as you scroll stay silent: sounds only follow taps and drags
     if (simT <= from || simT - from > 1.5) return;     // forward only, and not on big jumps (reloads, resizes)
     if (popTimes.some(pt => pt > from && pt <= simT)) popSound();
     const due = [];
@@ -2096,8 +2098,9 @@
 
       // sound cues on dock / undock (with hysteresis so it never chatters)
       if (!first && i > 0) {
-        if (!st.docked && raw[i] > 0.985) st.docked = true;        // no sound on scroll: sounds only follow taps and clicks
-        else if (st.docked && raw[i] < 0.9) st.docked = false;
+        // desktop folder stack: a folder landing / sliding off plays its sound (phones never reach this: their cards are static)
+        if (!st.docked && raw[i] > 0.985) { st.docked = true; sound.dock(i, Math.abs(vel)); }
+        else if (st.docked && raw[i] < 0.9) { st.docked = false; sound.lift(i, Math.abs(vel)); }
       } else if (first) st.docked = raw[i] > 0.985;
     });
     first = false;
@@ -2309,7 +2312,8 @@
     const MIN_MS = seen ? 300 : 2000;                                        // first visit: one quick pass of the greeting
     if (seen) ld.classList.add('quick');
     const loaded = () => imgs.filter(i => i.complete).length / Math.max(1, imgs.length);
-    (function count() {
+    if (seen) { ld.remove(); document.body.classList.remove('pre'); }   // already saw the intro this session (e.g. back from a case study): straight to the page
+    else (function count() {
       const minT = Math.min(1, (performance.now() - t0) / MIN_MS);
       const target = Math.min(loaded(), minT) * (document.fonts && document.fonts.status !== 'loaded' ? .92 : 1);
       shown += (target - shown) * .12;
