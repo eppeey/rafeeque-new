@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index.original.html
+
+Sitemap: https://www.rafeeque.in/sitemap.xml

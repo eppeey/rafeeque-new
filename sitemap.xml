@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.rafeeque.in/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/home.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.rafeeque.in/qween.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/qween.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.rafeeque.in/sunday.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/sunday.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.rafeeque.in/virgio.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/virgio.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.rafeeque.in/myntra.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/myntra.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.rafeeque.in/dailymatter.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.rafeeque.in/assets/og/dailymatter.jpg</image:loc></image:image>
+  </url>
+</urlset>

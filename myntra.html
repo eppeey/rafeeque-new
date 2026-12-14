@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myntra peer-to-peer chat — Concept case study · Rafeeque</title>
+<meta name="description" content="A personal concept study: peer-to-peer chat inside the Myntra app, so friends can share a product, talk about it and buy without switching apps. Not affiliated with Myntra.">
+<meta name="keywords" content="Myntra concept, social shopping UX, peer-to-peer chat design, e-commerce concept study, Rafeeque, Muhammad Rafeeque, senior product designer, product designer in Bangalore, product designer in Bengaluru, UX designer Bangalore, UI UX designer India">
+<meta name="author" content="Rafeeque">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.rafeeque.in/myntra.html">
+<meta name="geo.region" content="IN-KA">
+<meta name="geo.placename" content="Bengaluru">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rafeeque · Senior Product Designer">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.rafeeque.in/myntra.html">
+<meta property="og:title" content="Myntra peer-to-peer chat — Concept case study · Rafeeque">
+<meta property="og:description" content="A personal concept study: peer-to-peer chat inside the Myntra app, so friends can share a product, talk about it and buy without switching apps. Not affiliated with Myntra.">
+<meta property="og:image" content="https://www.rafeeque.in/assets/og/myntra.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Myntra concept study: phones showing peer-to-peer chat while shopping">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Myntra peer-to-peer chat — Concept case study · Rafeeque">
+<meta name="twitter:description" content="A personal concept study: peer-to-peer chat inside the Myntra app, so friends can share a product, talk about it and buy without switching apps. Not affiliated with Myntra.">
+<meta name="twitter:image" content="https://www.rafeeque.in/assets/og/myntra.jpg">
+<meta name="twitter:image:alt" content="Myntra concept study: phones showing peer-to-peer chat while shopping">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://www.rafeeque.in/myntra.html#work", "url": "https://www.rafeeque.in/myntra.html", "name": "Myntra peer-to-peer chat — Concept case study · Rafeeque", "headline": "Myntra peer-to-peer chat — Concept case study · Rafeeque", "description": "A personal concept study: peer-to-peer chat inside the Myntra app, so friends can share a product, talk about it and buy without switching apps. Not affiliated with Myntra.", "image": "https://www.rafeeque.in/assets/og/myntra.jpg", "inLanguage": "en-IN", "author": {"@type": "Person", "@id": "https://www.rafeeque.in/#person", "name": "Rafeeque", "jobTitle": "Senior Product Designer", "url": "https://www.rafeeque.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rafeeque", "item": "https://www.rafeeque.in/"}, {"@type": "ListItem", "position": 2, "name": "Myntra concept", "item": "https://www.rafeeque.in/myntra.html"}]}]}</script>
+<meta name="theme-color" content="#E72A5A">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Urbanist:wght@300..800&family=Anton&family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  CASE STUDY NOTES FOR RAFEEQUE
+  - Personal concept from February 2024. Not affiliated with Myntra; the disclaimer is shown in the hero and the footer.
+  - Final screens are cut from your own hi-fi board (assets/case-studies/myntra/). The wireframes are drawn in HTML/CSS, Balsamiq style.
+  - "Why it matters" lists hypotheses and how you'd measure them. No results are claimed.
+-->
+<style>
+  /* ---------- tokens: same page system as the other case studies, in Myntra pink ---------- */
+  :root{
+    --pink:#E72A5A; --pink-d:#B3163F; --blush:#FFEEF2; --blush-2:#FFD6E0; --gold:#FF905A;
+    --ink:#171412; --ink-2:#4F4743; --ink-3:#8E827C; --line:#E7E1D3; --ink-card:#1C1B16;
+    --land:#F6F1EC; --road:#FAF6F0;
+    --green-bg:#E5F2E3; --green-ink:#2E7D32; --t-yellow:#FFF1BF; --t-yellow-ink:#8A6A00;
+    --font:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --r:24px; --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:#70b4e8}
+  body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:linear-gradient(180deg,#6aaee6 0%,#8cc3ee 45%,#b5d9f4 100%) fixed}
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+
+  /* ---------- top bar ---------- */
+  .top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;gap:12px;padding:14px var(--pad);pointer-events:none}
+  .top a{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;text-decoration:none;
+    font:600 13px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(20,40,80,.12);transition:transform .25s var(--ease-out)}
+  .top a:hover{transform:translateY(-2px)}
+  .top a.dark{background:var(--ink);color:#fff}
+
+  /* ---------- the opened folder ---------- */
+  .case{width:min(1240px,calc(100% - 2 * clamp(12px,3vw,40px)));margin:84px auto 64px}
+  .tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 70px 0 26px;
+    font:500 12px/1 Urbanist,var(--font);letter-spacing:.08em;text-transform:uppercase;color:rgba(23,20,18,.8)}
+  .tab:before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;background:#fff;border-radius:20px 0 0 0;clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
+  .tab b{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--ink)}
+  .tab i{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+  .sheet{position:relative;overflow:hidden;border-radius:0 var(--r) var(--r) var(--r);background-color:#fff;
+    background-image:linear-gradient(rgba(23,20,18,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(23,20,18,.035) 1px,transparent 1px);
+    background-size:32px 32px;background-position:-1px -1px;box-shadow:0 40px 90px rgba(20,40,80,.22)}
+  .wrap{padding:0 var(--pad)}
+
+  /* ---------- type ---------- */
+  .lab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:500 13px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .lab .n{font:400 clamp(18px,1.6vw,22px)/1 var(--font);letter-spacing:0;text-transform:none}
+  .h1,.h2,.h3{font-family:var(--font);font-weight:700;letter-spacing:-.05em;color:var(--ink)}
+  .h1{font-size:clamp(46px,7vw,100px);line-height:.95}
+  .h2{font-size:clamp(34px,4.6vw,64px);line-height:1}
+  .h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.04em}
+  .h1 .g,.h2 .g{color:var(--ink-3)}
+  .body-l{font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--ink-2)}
+  .body{font-size:16px;line-height:1.6;color:var(--ink-2)}
+  .small{font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .cap{margin-top:12px;font:400 13px/1.5 var(--font);color:var(--ink-3)}
+
+  section.sec{padding-top:clamp(80px,10vw,140px);scroll-margin-top:40px}
+  .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:start;margin-top:28px}
+  .head .h2{max-width:14ch}
+  .head .body-l{max-width:46ch;padding-bottom:6px}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;text-decoration:none;
+    font:600 14px/1 var(--font);letter-spacing:.02em;text-transform:uppercase;transition:transform .25s var(--ease-out)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ink{background:var(--ink);color:#fff}
+  .btn.pink{background:var(--pink);color:#fff}
+  .btn.line{box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:16px;margin-top:clamp(28px,4vw,48px)}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{position:relative;border-radius:var(--r);padding:clamp(22px,2.4vw,32px);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .card.sand{background:var(--land);box-shadow:none}
+  .card.blush{background:var(--blush);box-shadow:none}
+  .card.pink{background:var(--pink);color:#fff;box-shadow:none}
+  .card.dark{background:var(--ink-card);color:#fff;box-shadow:none}
+  .card.pink .h3,.card.dark .h3{color:#fff}
+  .card.pink .small,.card.dark .small{color:rgba(255,255,255,.78)}
+  .card .lab + *{margin-top:18px}
+  .card .h3 + .small{margin-top:10px}
+  .ov .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--blush)}
+  .card.pink .ic{background:rgba(255,255,255,.18)} .card.dark .ic{background:rgba(255,255,255,.08)}
+  .ov .h3{margin-top:22px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(48px,7vw,96px) var(--pad) 0}
+  .hero-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,4vw,64px);align-items:end;margin-top:28px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts div{padding:20px 20px 20px 0}
+  .facts div + div{padding-left:20px;border-left:1px solid var(--line)}
+  .facts dt{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .facts dd{margin-top:10px;font:500 16px/1.35 var(--font)}
+  .showcase{position:relative;margin-top:clamp(36px,5vw,64px);border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--blush);aspect-ratio:16/8.4}
+  .showcase img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+
+  /* ---------- image panels ---------- */
+  .panel{flex:1;display:grid;place-items:center;border-radius:var(--r);overflow:hidden;padding:clamp(18px,3vw,40px);background:var(--land)}
+  .panel.dark{background:#0d0d0c}
+  .panel.blush{background:var(--blush)}
+  .panel.flush{padding:0}
+  .panel img{border-radius:12px}
+  .panel.flush img{border-radius:0;width:100%}
+  .pair{display:flex;gap:clamp(10px,1.6vw,20px);align-items:center;justify-content:center;width:100%}
+  .pair img:first-child{width:30%;box-shadow:0 18px 40px rgba(60,40,20,.14)}
+  .pair img:last-child{width:64%}
+  .earth img{width:min(100%,420px)}
+
+  /* ---------- feature lists ---------- */
+  .feats{list-style:none;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .feats li{border-radius:18px;padding:20px;background:var(--land)}
+  .feats i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;font-style:normal;font-size:18px}
+  .feats b{display:block;margin-top:14px;font:600 17px/1.25 var(--font);letter-spacing:-.02em}
+  .feats span{display:block;margin-top:6px;font:400 14px/1.5 var(--font);color:var(--ink-2)}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:clamp(28px,4vw,48px);align-items:stretch}
+  @media (min-width:1025px){ .feats:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .split .feats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;align-content:center}
+
+  /* ---------- at a glance ---------- */
+  .ship{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+  .ship:first-child{border-top:0}
+  .ship i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--blush);color:var(--pink-d)}
+  .ship b{color:var(--ink)}
+  .impact{margin-top:16px}
+  .imp{display:flex;flex-direction:column;gap:14px}
+  .imp .k{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+  .imp .num{font:700 clamp(44px,4.6vw,60px)/1 var(--font);letter-spacing:-.05em;color:var(--ink)}
+  .imp .num small{font-size:.42em;letter-spacing:-.02em;margin-left:4px;color:var(--ink-3)}
+  .imp .viz{margin-top:auto;padding-top:8px}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:56px}
+  .bars span{flex:1;border-radius:6px 6px 2px 2px;background:var(--blush-2)}
+  .bars span.on{background:var(--pink)}
+  .bars-x{display:flex;gap:8px;margin-top:6px;font:500 11px/1 var(--font);color:var(--ink-3)}
+  .bars-x span{flex:1;text-align:center}
+  .viz-cap{margin-top:8px;font:500 11px/1.3 var(--font);color:var(--ink-3)}
+  .imp.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:end}
+  .imp.wide .txt{display:flex;flex-direction:column;gap:14px}
+  .imp.wide .bars{height:170px;gap:6px}
+  .imp.wide .bars-x{gap:6px}
+  @media (max-width:820px){ .imp.wide{grid-template-columns:1fr} .imp.wide .bars{height:110px} }
+  .mix{display:flex;gap:4px;height:12px}
+  .mix span{border-radius:99px;background:var(--blush-2)}
+  .mix span.on{background:var(--pink)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:500 12px/1.3 var(--font);color:var(--ink-2)}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--blush-2)}
+  .legend i.on{background:var(--pink)}
+  .src{margin-top:14px;font:400 12px/1.5 var(--font);color:var(--ink-3)}
+
+  .end{margin:clamp(80px,10vw,140px) 0 var(--pad);padding:clamp(32px,5vw,64px);border-radius:var(--r);background:var(--ink-card);color:#fff;
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;overflow:hidden;position:relative}
+  .end .h2{color:#fff;max-width:13ch;position:relative}
+  .end .h2 .g{color:rgba(255,255,255,.45)}
+  .end .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+  .end .wm{position:absolute;right:-1%;bottom:-18%;font:400 clamp(90px,16vw,220px)/1 'Playfair Display',serif;letter-spacing:.04em;color:#fff;opacity:.06;pointer-events:none}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;translate:0 28px;transition:opacity .8s var(--ease-out),translate .8s var(--ease-out)}
+  .rv.in{opacity:1;translate:0 0}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .rv{opacity:1;translate:none;transition:none} }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .g4,.facts,.feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .facts div:nth-child(3){padding-left:0;border-left:0}
+    .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:820px){
+    .head,.hero-row,.split{grid-template-columns:1fr}
+    .showcase{aspect-ratio:4/3.4}
+  }
+  @media (max-width:600px){
+    .top a .t{display:none}
+    .tab{padding-right:44px;font-size:12px}
+    .g2,.g3,.g4,.facts,.feats,.split .feats{grid-template-columns:1fr}
+    .facts div,.facts div + div{padding:16px 0;border-left:0}
+    .facts div + div{border-top:1px solid var(--line)}
+    .showcase{aspect-ratio:4/5}
+  }
+
+  /* ---------- phone rows and the step map (shared with the QWEEN page) ---------- */
+  .phones{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(28px,4vw,48px);
+    padding:clamp(22px,4vw,56px);border-radius:var(--r);background:var(--land);align-items:start}
+  .phones.blush{background:var(--blush)}
+  .moments-lab{margin-top:clamp(40px,5vw,64px);font:500 13px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  /* three phones at the same size as the four-phone rows, centred */
+  .phones.c3{grid-template-columns:repeat(8,minmax(0,1fr))} .phones.c3 .phone{grid-column:span 2} .phones.c3 .phone:first-child{grid-column:2 / span 2}
+  .phones.dark{background:#141110}
+  .phones.dark .phone figcaption{color:rgba(255,255,255,.7)}
+  .phones.dark .phone figcaption b{color:#fff}
+  .phone{margin:0}
+  .phone .scr{border:5px solid #121212;border-radius:30px;overflow:hidden;background:#121212;box-shadow:0 20px 44px rgba(60,40,20,.16)}
+  .phone .scr{aspect-ratio:393/852}
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:25px}
+  .phone figcaption{margin-top:14px;font:400 13px/1.45 var(--font);color:var(--ink-2);text-align:center}
+  .phone figcaption b{display:block;color:var(--ink);font-weight:600}
+
+  .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+  .stage{position:relative;border-radius:18px;padding:20px 18px 18px;background:var(--land)}
+  .stage:nth-child(2){background:var(--blush)} .stage:nth-child(4){background:var(--blush)}
+  .stage .k{font:500 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .stage h3{margin-top:10px;font:700 22px/1.05 var(--font);letter-spacing:-.04em}
+  .stage ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:6px}
+  .stage li{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.75);font:400 13.5px/1.35 var(--font);color:var(--ink-2)}
+  .stage:not(:last-child):after{content:"→";position:absolute;right:-12px;top:22px;z-index:1;width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:12px;color:var(--ink-3)}
+  .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:clamp(28px,4vw,48px)}
+  .tiles figure{margin:0}
+  .tiles img{width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(60,40,20,.14)}
+  .hero-tiles{margin-top:clamp(36px,5vw,64px);padding:clamp(22px,4vw,56px);border-radius:var(--r);background:var(--blush)}
+  @media (max-width:1024px){ .phones.c3{grid-template-columns:repeat(2,minmax(0,1fr))} .phones.c3 .phone,.phones.c3 .phone:first-child{grid-column:auto} .hero-tiles figure:nth-child(n+4){display:none} .tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .map{grid-template-columns:repeat(2,minmax(0,1fr))} .map .stage:not(:last-child):after{display:none} .phones{--n:2!important} }
+  @media (max-width:760px){ .lanes.sketch{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(98,140,190,.18) 31px 32px);transform:none} .lanes-grid{display:none} .lanes-list{display:block} .lanes-top{flex-direction:column;gap:4px} }
+  @media (max-width:600px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .hero-tiles figure:nth-child(4){display:block} .map{grid-template-columns:1fr} .phones{gap:12px;padding:16px} .phone .scr{border-width:4px;border-radius:24px} .phone img{border-radius:20px} }
+
+  /* ---------- Myntra additions ---------- */
+  .disc{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(20px,2.4vw,28px);padding:8px 16px 8px 8px;border-radius:999px;background:var(--blush);
+    box-shadow:inset 0 0 0 1.5px var(--blush-2);font:500 13.5px/1.3 var(--font);color:var(--pink-d)}
+  .disc i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:700 12px/1 var(--font);font-style:normal}
+  .tiles.hero-tiles img{border:4px solid #121212;border-radius:24px;background:#121212}
+
+  /* the spark: a real chat, and two journeys */
+  .convo{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);padding:clamp(20px,2.6vw,34px);background:var(--land)}
+  .convo .who{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  .msg{max-width:84%;padding:11px 15px;border-radius:18px 18px 18px 6px;background:#fff;font:400 15.5px/1.45 var(--font);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .msg.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--pink);color:#fff}
+  .hop{align-self:center;display:inline-flex;align-items:center;gap:8px;margin:6px 0;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);
+    font:500 12.5px/1 var(--font);color:var(--ink-2)}
+  .hop:before{content:"⇄";color:var(--pink);font-weight:700}
+  .jrs{display:flex;flex-direction:column;gap:16px}
+  .jr{flex:1;display:flex;flex-direction:column;border-radius:var(--r);padding:clamp(20px,2.6vw,32px);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .jr.good{background:var(--blush);box-shadow:none}
+  .jr .k{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .jr.good .k{color:var(--pink)}
+  .jr-n{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+  .jr-n b{font:700 clamp(40px,4vw,54px)/1 var(--font);letter-spacing:-.05em}
+  .jr-n span{font:500 15px/1.3 var(--font);color:var(--ink-2)}
+  .steps{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:20px}
+  .steps li{display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;font:500 13.5px/1.2 var(--font);background:var(--blush);color:var(--pink-d)}
+  .steps li b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;font:600 11px/1 var(--font)}
+  .steps li.o{background:#E8EEF6;color:#2F4363}
+  .steps li.sw{padding:0 2px;background:none;font:700 15px/1 var(--font);color:var(--pink)}
+  .jr.good .steps li{background:#fff}
+  .jr-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:400 12.5px/1.3 var(--font);color:var(--ink-3)}
+  .jr-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--blush)}
+  .jr-key i.o{background:#E8EEF6}
+
+  .goal .n{font:700 clamp(44px,4.4vw,60px)/1 var(--font);letter-spacing:-.05em;opacity:.9}
+  .goal .h3{margin-top:28px}
+
+  /* ---------- Balsamiq-style wireframes, drawn in HTML ---------- */
+  .wfs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(14px,2vw,28px);margin-top:clamp(28px,4vw,48px);
+    padding:clamp(22px,4vw,56px);border-radius:var(--r);background:#F4F2EE;background-image:radial-gradient(rgba(34,34,34,.13) 1px,transparent 1.2px);background-size:16px 16px}
+  .wf{grid-column:span 2;margin:0}
+  .wf:nth-child(5){grid-column:2 / span 2}
+  .wf .dev{position:relative;aspect-ratio:9/18.6;padding:5.5% 4.5%;background:#fff;border:2.5px solid #222;border-radius:30px 26px 32px 24px/24px 32px 26px 30px;
+    box-shadow:5px 6px 0 rgba(34,34,34,.10);container-type:inline-size}
+  .wf .dev:before{content:"";position:absolute;left:50%;top:2.2%;width:22%;height:1.1%;translate:-50% 0;border:2px solid #222;border-radius:99px}
+  .wf .scr{position:relative;height:100%;display:flex;flex-direction:column;gap:3cqw;overflow:hidden;background:#fff;
+    border:2px solid #222;border-radius:5px 8px 4px 7px/7px 4px 8px 5px;font:400 4.6cqw/1.2 'Balsamiq Sans','Comic Sans MS',cursive;color:#222}
+  .wf .scr > *{margin-inline:4cqw;flex:none}
+  .wf .scr > .full{margin-inline:0}
+  .wf figcaption{margin-top:16px;font:400 13.5px/1.5 var(--font);color:var(--ink-2)}
+  .wf figcaption b{display:block;margin-bottom:4px;font:700 16px/1.2 'Balsamiq Sans',var(--font);color:var(--ink)}
+  .cn{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:4px;border-radius:50%;background:var(--pink);color:#fff;font:700 10.5px/1 var(--font);vertical-align:1px}
+
+  .wf .i{width:6.6cqw;height:6.6cqw;flex:none;fill:none;stroke:#222;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .wf .i.s{width:5cqw;height:5cqw}
+  .wf .rel{position:relative;display:inline-flex}
+  .wf .fx{flex:1}
+  .wf .st{display:flex;justify-content:space-between;align-items:center;padding-top:2.4cqw;font-size:3.8cqw;font-weight:700}
+  .wf .st:after{content:"";width:8cqw;height:3.4cqw;border:1.5px solid #222;border-radius:1cqw;background:linear-gradient(90deg,#222 60%,transparent 0) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat}
+  .wf .bar{display:flex;align-items:center;gap:3cqw;padding:1.6cqw 4cqw 2.6cqw;border-bottom:2px solid #222}
+  .wf .bar.nb{border-bottom:0;padding-bottom:0}
+  .wf .t{font-weight:700;font-size:5.6cqw}
+  .wf .badge{position:absolute;top:-1.8cqw;right:-2cqw;display:grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#222;color:#fff;font:700 2.8cqw/1 'Balsamiq Sans',cursive;font-style:normal}
+  .wf .in{display:flex;align-items:center;gap:2.4cqw;height:9cqw;padding:0 3.4cqw;border:1.8px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;color:#888;font-size:4.2cqw}
+  .wf .q{display:block;height:2.4cqw;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3Q4 .4 8 3T16 3' fill='none' stroke='%23666' stroke-width='1.3'/%3E%3C/svg%3E") 0 50%/4.4cqw 2.4cqw repeat-x}
+  .wf .q.d{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3Q4 .4 8 3T16 3' fill='none' stroke='%23222' stroke-width='1.8'/%3E%3C/svg%3E")}
+  .wf .x{display:block;position:relative;border:1.8px solid #222;border-radius:4px 7px 5px 6px/6px 4px 7px 5px;
+    background:linear-gradient(to top right,transparent calc(50% - 1px),#222 calc(50% - .5px),#222 calc(50% + .5px),transparent calc(50% + 1px)),
+               linear-gradient(to top left,transparent calc(50% - 1px),#222 calc(50% - .5px),#222 calc(50% + .5px),transparent calc(50% + 1px)),#fff}
+  .wf .x.sq{aspect-ratio:1/1.15}
+  .wf .av{flex:none;width:9cqw;aspect-ratio:1;border-radius:50%;border:1.8px solid #222;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 50% 38%,transparent 17%,#222 18%,#222 23%,transparent 24%),radial-gradient(ellipse 34% 26% at 50% 100%,transparent 88%,#222 90%,#222 99%,transparent 100%),#fff}
+  .wf .chip{flex:1;display:grid;place-items:center;height:8.6cqw;border:1.8px solid #222;border-radius:99px;font-size:4.2cqw}
+  .wf .chip.on{background:#222;color:#fff}
+  .wf .row{display:flex;align-items:center;gap:2.6cqw}
+  .wf .col{display:flex;flex-direction:column;gap:1.6cqw;flex:1;min-width:0}
+  .wf .cats{display:flex;justify-content:space-between}
+  .wf .cats span{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;width:17cqw}
+  .wf .cats .av{width:15cqw}
+  .wf .g2{display:grid;grid-template-columns:1fr 1fr;gap:3.4cqw 3cqw}
+  .wf .g2 > div{display:flex;flex-direction:column;gap:1.6cqw}
+  .wf .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+  .wf .g3 .x{aspect-ratio:1/1.2}
+  .wf .lbl{font-weight:700;font-size:4.2cqw;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+  .wf .tabs{display:flex;justify-content:space-around;padding:2.4cqw 2cqw 3.4cqw;border-top:2px solid #222}
+  .wf .tabs span{display:flex;flex-direction:column;align-items:center;gap:1cqw;font-size:3cqw}
+  .wf .tabs span:first-child{font-weight:700}
+  .wf .foot{display:flex;border-top:2px solid #222}
+  .wf .foot span{flex:1;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:3.4cqw 0 4.4cqw;font-size:4cqw;text-transform:uppercase}
+  .wf .foot span + span{border-left:2px solid #222}
+  .wf .fab{position:absolute;display:grid;place-items:center;width:10cqw;height:10cqw;border-radius:50%;background:#fff;border:1.8px solid #222}
+  .wf .dots{display:flex;justify-content:center;gap:1.6cqw}
+  .wf .dots i{width:1.8cqw;height:1.8cqw;border-radius:50%;border:1.3px solid #222}
+  .wf .dots i.on{background:#222}
+  .wf .pr{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:5cqw}
+  .wf .pr em{font-style:normal;font-weight:400;font-size:3.6cqw;padding:.6cqw 1.6cqw;border:1.5px solid #222;border-radius:1.4cqw}
+  .wf .btns{display:flex;gap:2.6cqw;padding-bottom:4cqw}
+  .wf .btn-w{flex:1;display:flex;align-items:center;justify-content:center;gap:1.6cqw;height:11cqw;border:1.8px solid #222;font-size:4.2cqw;font-weight:700;
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+  .wf .btn-w.on{background:#222;color:#fff}
+  .wf .btn-w.on .i{stroke:#fff}
+  .wf .dim{position:relative;flex:1;display:flex;flex-direction:column;gap:3cqw;background:repeating-linear-gradient(-45deg,#fff 0 4px,#E6E6E6 4px 5px)}
+  .wf .dim .x{flex:1;margin:0 6cqw;opacity:.45}
+  .wf .sheet{display:flex;flex-direction:column;gap:2.6cqw;padding:2.6cqw 4cqw 4cqw;border-top:2px solid #222;border-radius:7cqw 6cqw 0 0;margin-top:-6cqw;background:#fff;position:relative}
+  .wf .sheet:before{content:"";align-self:center;width:12cqw;height:1.2cqw;border-radius:99px;background:#222}
+  .wf .li{display:flex;align-items:center;gap:3cqw;padding-bottom:2.4cqw;border-bottom:1.5px solid #ccc;font-size:4.4cqw}
+  .wf .soc{display:flex;justify-content:space-between;padding-top:1cqw}
+  .wf .soc i{width:9.6cqw;aspect-ratio:1;border-radius:50%;border:1.8px solid #222;display:grid;place-items:center;font:700 3.6cqw/1 'Balsamiq Sans',cursive;font-style:normal}
+  .wf .thread{flex:1;display:flex;flex-direction:column;gap:2.4cqw;justify-content:flex-end;padding-bottom:1cqw}
+  .wf .bub{align-self:flex-start;max-width:66%;padding:1.8cqw 3cqw;border:1.8px solid #222;border-radius:4cqw 4cqw 4cqw 1cqw;font-size:4cqw}
+  .wf .bub.me{align-self:flex-end;border-radius:4cqw 4cqw 1cqw 4cqw;background:#ECECEC}
+  .wf .pcard{align-self:flex-end;position:relative;width:62%;display:flex;flex-direction:column;gap:2cqw;padding:2cqw;border:1.8px solid #222;border-radius:4cqw 4cqw 1cqw 4cqw;background:#ECECEC}
+  .wf .pcard .x{aspect-ratio:1/1}
+  .wf .pcard .btn-w{height:8.4cqw;font-size:3.6cqw;background:#fff}
+  .wf .compose{display:flex;align-items:center;gap:2.4cqw;padding:2.6cqw 4cqw 4cqw;border-top:2px solid #222}
+  .wf .compose .in{flex:1;height:8.6cqw}
+  .wf .send{display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:50%;background:#222}
+  .wf .send .i{stroke:#fff;width:5cqw;height:5cqw}
+  .wf .nm{display:flex;flex-direction:column;font-size:4.4cqw;font-weight:700;line-height:1.05}
+  .wf .nm small{font-size:3cqw;font-weight:400;color:#777}
+  .wf .thumb{align-self:center;position:relative;width:16cqw}
+  .wf .thumb .x{aspect-ratio:1;border-width:2.4px}
+  .wf .msgs{display:flex;flex-direction:column}
+  .wf .msgs .row{padding:2.4cqw 0;border-bottom:1.5px solid #ccc}
+  .wf .msgs .row small{align-self:flex-start;font-size:2.8cqw;color:#777}
+  .wf .msgs .row.new{margin-inline:-4cqw;padding-inline:4cqw;background:#EFEFEF}
+  .wf .msgs .row.new small:after{content:"";display:block;margin:1.4cqw 0 0 auto;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#222}
+  .wf .call{position:absolute;z-index:3;display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:var(--pink);color:#fff;
+    font:700 4cqw/1 'Balsamiq Sans',cursive;font-style:normal;box-shadow:0 0 0 1.4cqw #fff;rotate:-8deg}
+
+  /* key decisions */
+  .dz{display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .dz .shot{display:flex;justify-content:center;padding:clamp(20px,2.6vw,32px) clamp(20px,2.6vw,32px) 0;background:var(--blush)}
+  .dz .shot img{width:min(100%,400px);aspect-ratio:57/48;object-fit:cover;object-position:50% 0;border-radius:18px 18px 0 0;box-shadow:0 18px 40px rgba(110,20,40,.12)}
+  .dz .txt{padding:clamp(22px,2.6vw,32px)}
+  .dz .k{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+  .dz .h3{margin-top:12px}
+  .dz .small{margin-top:10px}
+
+  /* bets */
+  .bet{display:flex;flex-direction:column}
+  .bet .k{font:500 12px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+  .bet .h3{margin-top:14px}
+  .bet .small{margin-top:10px}
+  .bet .meas{margin-top:auto;padding-top:18px}
+  .bet .meas span{display:block;padding:12px 14px;border-radius:14px;background:var(--land);font:400 13px/1.4 var(--font);color:var(--ink-2)}
+  .bet .meas b{display:block;margin-bottom:3px;font:500 11px/1 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .end .note{flex-basis:100%;position:relative;font:400 13px/1.5 var(--font);color:rgba(255,255,255,.5)}
+
+  @media (max-width:1024px){ .grid.g4.bets{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:820px){
+    .wfs{grid-template-columns:repeat(4,minmax(0,1fr))} .wf:nth-child(5){grid-column:span 2}
+    .wf:nth-child(7){grid-column:2 / span 2}
+  }
+  @media (max-width:600px){
+    .wfs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:22px 20px 26px;scrollbar-width:none}
+    .wfs::-webkit-scrollbar{display:none}
+    .wf{flex:none;width:66%;scroll-snap-align:center}
+    .grid.g4.bets{grid-template-columns:1fr}
+    .wf-hint{display:block!important}
+  }
+  @media (min-width:601px){ .facts.f3{grid-template-columns:repeat(3,minmax(0,1fr))} .facts.f3 div:nth-child(3){padding-left:20px;border-left:1px solid var(--line);border-top:0} }
+  .wf-hint{display:none;margin-top:12px;font:400 13px/1.4 var(--font);color:var(--ink-3);text-align:center}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6"/><path d="M20 11h-9a6 6 0 0 0-6 6v1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 15-3-6z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9H4z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3.5c.8 3.6 5.5 5 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 1.8-4 2.2-6 1.6 1 2.6 2.4 2.6 4.2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Case study">
+  <a href="index.html#stack">← <span class="t">Back to work</span></a>
+  <a class="dark" href="https://www.figma.com/proto/U8pNwHG9YQuSAjtZ80BBlj/Myntra-P-P-Chat?page-id=2%3A7&amp;type=design&amp;node-id=328-8294&amp;viewport=278%2C605%2C0.14&amp;t=zZWf0e6cyvkGj9Js-1&amp;scaling=scale-down&amp;mode=design" target="_blank" rel="noopener"><span class="t">View&nbsp;</span>prototype ↗</a>
+</nav>
+
+<main class="case">
+  <div class="tab"><i aria-hidden="true"></i><b>04</b> Myntra · Concept study</div>
+  <div class="sheet">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <p class="disc"><i aria-hidden="true">i</i>A personal concept study. I haven’t worked with Myntra, and this isn’t affiliated with them.</p>
+      <h1 class="h1"><span class="g">Shop together,</span> without leaving Myntra</h1>
+      <div class="hero-row">
+        <p class="body-l">A self-initiated concept that adds peer-to-peer chat to the Myntra app. Share a product with a friend, talk about it and add it to your bag, all in one place, instead of bouncing between Myntra and a messaging app.</p>
+        <div class="hero-btns">
+          <a class="btn pink" href="https://www.figma.com/proto/U8pNwHG9YQuSAjtZ80BBlj/Myntra-P-P-Chat?page-id=2%3A7&amp;type=design&amp;node-id=328-8294&amp;viewport=278%2C605%2C0.14&amp;t=zZWf0e6cyvkGj9Js-1&amp;scaling=scale-down&amp;mode=design" target="_blank" rel="noopener">View prototype ↗</a>
+          <a class="btn line" href="#idea">Read the story ↓</a>
+        </div>
+      </div>
+      <dl class="facts f3">
+        <div><dt>Type</dt><dd>Self-initiated concept</dd></div>
+        <div><dt>Platform</dt><dd>iOS app</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Jitter</dd></div>
+      </dl>
+      <div class="tiles hero-tiles">
+        <figure class="rv"><img src="assets/case-studies/myntra/home.jpg" width="590" height="1276" alt="Myntra home screen with a new chat icon in the top bar."></figure>
+        <figure class="rv"><img src="assets/case-studies/myntra/pdp.jpg" width="590" height="1276" alt="Product page with a share button on the product image."></figure>
+        <figure class="rv"><img src="assets/case-studies/myntra/share.jpg" width="590" height="1276" alt="Share sheet listing Myntra friends above other apps."></figure>
+        <figure class="rv"><img src="assets/case-studies/myntra/chat.jpg" width="590" height="1276" alt="One-to-one chat with a shared photo and a Photo search button."></figure>
+        <figure class="rv"><img src="assets/case-studies/myntra/photo.jpg" width="590" height="1276" alt="Photo search results showing similar T-shirts."></figure>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- ================= IDEA ================= -->
+      <section class="sec" id="idea">
+        <div class="lab rv"><span>The idea</span><span class="n">(01)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Fashion is social.</span> The app wasn’t.</h2>
+          <p class="body-l rv">People rarely buy clothes alone. They send options to friends, ask what they think and wait for a yes. On Myntra, that conversation always happened somewhere else.</p>
+        </div>
+        <div class="grid g4 ov">
+          <div class="card pink rv"><span class="ic">🛍️</span><h3 class="h3">The platform</h3><p class="small">Myntra is India’s largest fashion e-commerce platform, with over 50 million users across metros and tier 2–3 cities.</p></div>
+          <div class="card sand rv"><span class="ic">🔁</span><h3 class="h3">The problem</h3><p class="small">To share a product, people left the app for a messaging app, talked there, then came back to buy.</p></div>
+          <div class="card blush rv"><span class="ic">🎯</span><h3 class="h3">The goal</h3><p class="small">Let friends share and talk about products inside Myntra, one tap from the bag.</p></div>
+          <div class="card dark rv"><span class="ic">✏️</span><h3 class="h3">My role</h3><p class="small">A solo study over one month: the problem, flows, wireframes, visual design and a clickable prototype.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= SPARK ================= -->
+      <section class="sec" id="spark">
+        <div class="lab rv"><span>The spark</span><span class="n">(02)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">One pair of sneakers,</span> two apps.</h2>
+          <p class="body-l rv">It started with a normal chat. I found sneakers I liked and wanted a friend’s opinion. Sharing them took us out of Myntra and back again, more than once.</p>
+        </div>
+        <div class="split">
+          <div class="convo rv" aria-label="A chat between me and a friend">
+            <span class="who">A normal chat with a friend</span>
+            <p class="msg me">Just found these sneakers on Myntra. You’ve got to see them!</p>
+            <p class="msg">Nice find! Send me the link on our usual messaging app?</p>
+            <span class="hop">Off to the messaging app</span>
+            <p class="msg me">Link’s on its way. Tell me what you think.</p>
+            <span class="hop">Back to Myntra to look</span>
+            <p class="msg">These are fire. Adding them to my cart right away.</p>
+            <span class="hop">Back again to buy</span>
+          </div>
+          <div class="jrs">
+            <div class="jr rv">
+              <span class="k">Today</span>
+              <div class="jr-n"><b>4</b><span>app switches to share one product</span></div>
+              <ol class="steps">
+                <li><b>1</b>Find a product</li><li><b>2</b>Tap share</li><li class="sw" aria-hidden="true">⇄</li>
+                <li class="o"><b>3</b>Send the link</li><li class="sw" aria-hidden="true">⇄</li>
+                <li><b>4</b>Friend opens it</li><li class="sw" aria-hidden="true">⇄</li>
+                <li class="o"><b>5</b>Reply</li><li class="sw" aria-hidden="true">⇄</li>
+                <li><b>6</b>Buy</li>
+              </ol>
+              <div class="jr-key"><span><i></i>In Myntra</span><span><i class="o"></i>In a messaging app</span></div>
+            </div>
+            <div class="jr good rv">
+              <span class="k">With in-app chat</span>
+              <div class="jr-n"><b>0</b><span>app switches, and two fewer steps</span></div>
+              <ol class="steps">
+                <li><b>1</b>Find a product</li><li><b>2</b>Share to a friend</li><li><b>3</b>Talk about it</li><li><b>4</b>Add to bag</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <ul class="feats">
+          <li class="rv"><i>🔗</i><b>A link loses the details</b><span>Price, size and photos stay behind. Your friend has to open it to see anything.</span></li>
+          <li class="rv"><i>💬</i><b>The talk lives elsewhere</b><span>Opinions sit in another app, far from the bag where the decision happens.</span></li>
+          <li class="rv"><i>🚪</i><b>Every switch is an exit</b><span>Each hop away from Myntra is a chance to get distracted and not come back.</span></li>
+        </ul>
+      </section>
+
+      <!-- ================= GOALS ================= -->
+      <section class="sec" id="goals">
+        <div class="lab rv"><span>Goals</span><span class="n">(03)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Three goals,</span> one rule: stay in the app.</h2>
+          <p class="body-l rv">Every screen had to make sharing easier without getting in the way of shopping.</p>
+        </div>
+        <div class="grid g3">
+          <div class="card pink goal rv"><span class="n">01</span><h3 class="h3">Make sharing simple</h3><p class="small">Send a product and your thoughts to a friend in a couple of taps.</p></div>
+          <div class="card sand goal rv"><span class="n">02</span><h3 class="h3">No app switching</h3><p class="small">Share, discuss and decide without ever leaving Myntra.</p></div>
+          <div class="card dark goal rv"><span class="n">03</span><h3 class="h3">Decide together</h3><p class="small">Talk about the product right next to it, so feedback turns into a decision.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= FLOW ================= -->
+      <section class="sec" id="flow">
+        <div class="lab rv"><span>The flow</span><span class="n">(04)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Two ways in,</span> one conversation.</h2>
+          <p class="body-l rv">You can start a chat from any product, or pick one up from the home screen. Both lead to the same thread, one tap from the bag.</p>
+        </div>
+        <div class="map">
+          <div class="stage rv"><span class="k">Step 1</span><h3>Discover</h3><ul><li>Home</li><li>Product listing</li></ul></div>
+          <div class="stage rv"><span class="k">Step 2</span><h3>Decide</h3><ul><li>Product page</li><li>Share button</li></ul></div>
+          <div class="stage rv"><span class="k">Step 3</span><h3>Share</h3><ul><li>Friends on Myntra first</li><li>Other apps below</li></ul></div>
+          <div class="stage rv"><span class="k">Step 4</span><h3>Talk</h3><ul><li>One-to-one chat</li><li>All messages, from Home</li></ul></div>
+          <div class="stage rv"><span class="k">Step 5</span><h3>Find more</h3><ul><li>Photo search</li><li>Similar products</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= WIREFRAMES ================= -->
+      <section class="sec" id="wireframes">
+        <div class="lab rv"><span>Wireframes</span><span class="n">(05)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Rough first,</span> so the flow could change cheaply.</h2>
+          <p class="body-l rv">I sketched each screen on paper, then redrew it as a quick low-fidelity wireframe to test the flow before any visual design. The pink numbers mark what’s new.</p>
+        </div>
+        <div class="wfs">
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full"><span class="t">Myntra ▾</span><span class="fx"></span><svg class="i"><use href="#i-bell"/></svg><svg class="i"><use href="#i-heart"/></svg>
+                <span class="rel"><svg class="i"><use href="#i-chat"/></svg><i class="badge">2</i><i class="call" style="top:5.5cqw;right:-1cqw">1</i></span></div>
+              <div class="in"><svg class="i s"><use href="#i-search"/></svg>Search brands</div>
+              <div class="row"><span class="chip on">Fashion</span><span class="chip">Grooming</span></div>
+              <div class="cats"><span><i class="av"></i><i class="q" style="width:80%"></i></span><span><i class="av"></i><i class="q" style="width:60%"></i></span><span><i class="av"></i><i class="q" style="width:80%"></i></span><span><i class="av"></i><i class="q" style="width:60%"></i></span></div>
+              <i class="x" style="height:30cqw"></i>
+              <div class="lbl">Most purchased</div>
+              <div class="g3"><i class="x"></i><i class="x"></i><i class="x"></i></div>
+              <div class="fx"></div>
+              <div class="tabs full"><span><svg class="i"><use href="#i-home"/></svg>Home</span><span><svg class="i"><use href="#i-fire"/></svg>Trends</span><span><svg class="i"><use href="#i-tag"/></svg>Brands</span><span><svg class="i"><use href="#i-bag"/></svg>Bag</span><span><svg class="i"><use href="#i-user"/></svg>Profile</span></div>
+            </div></div>
+            <figcaption><b>Home</b><span class="cn">1</span>A chat icon joins the top bar with an unread count, so conversations are one tap away.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full"><svg class="i"><use href="#i-back"/></svg><span class="nm">Men<small>11,187 items</small></span><span class="fx"></span><svg class="i"><use href="#i-search"/></svg><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-bag"/></svg></div>
+              <div class="g2">
+                <div><i class="x sq"></i><i class="q d" style="width:60%"></i><i class="q" style="width:85%"></i><i class="q" style="width:45%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:55%"></i><i class="q" style="width:80%"></i><i class="q" style="width:50%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:65%"></i><i class="q" style="width:75%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:50%"></i><i class="q" style="width:85%"></i></div>
+              </div>
+              <div class="fx"></div>
+              <div class="foot full"><span><svg class="i s"><use href="#i-sort"/></svg>Sort</span><span><svg class="i s"><use href="#i-filter"/></svg>Filter</span></div>
+            </div></div>
+            <figcaption><b>Product listing</b>Left as it is. Sharing starts where people already browse.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full nb"><svg class="i"><use href="#i-back"/></svg><span class="fx"></span><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-bag"/></svg></div>
+              <i class="x" style="height:88cqw"><span class="fab" style="right:3cqw;bottom:3cqw"><svg class="i s"><use href="#i-share"/></svg></span><i class="call" style="right:10cqw;bottom:12cqw">2</i></i>
+              <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+              <i class="q d" style="width:80%"></i>
+              <i class="q" style="width:60%"></i>
+              <div class="pr">₹399 <em>56% off</em></div>
+              <div class="fx"></div>
+              <div class="btns"><span class="btn-w"><svg class="i s"><use href="#i-heart"/></svg>Wishlist</span><span class="btn-w on"><svg class="i s"><use href="#i-bag"/></svg>Add to bag</span></div>
+            </div></div>
+            <figcaption><b>Product page</b><span class="cn">2</span>A share button sits on the product photo, where your thumb already is.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr" style="gap:0">
+              <div class="dim full">
+                <div class="st" style="margin:0 4cqw"><span>9:41</span></div>
+                <div class="bar nb"><svg class="i"><use href="#i-back"/></svg><span class="fx"></span><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-bag"/></svg></div>
+                <i class="x" style="margin-bottom:9cqw"></i>
+              </div>
+              <div class="sheet full">
+                <div class="in"><svg class="i s"><use href="#i-search"/></svg>Search friends</div>
+                <div class="li" style="position:relative"><i class="av"></i>Name<i class="call" style="right:0;top:1cqw">3</i></div>
+                <div class="li"><i class="av"></i>Name</div>
+                <div class="li"><i class="av"></i>Name</div>
+                <div class="li"><i class="av"></i>Name</div>
+                <div class="soc" style="position:relative"><i>W</i><i>f</i><i>IG</i><i>X</i><i>∞</i><i>…</i><b class="call" style="right:-2cqw;top:-6.5cqw">4</b></div>
+              </div>
+            </div></div>
+            <figcaption><b>Share sheet</b><span class="cn">3</span>Friends on Myntra come first. <span class="cn">4</span>Other apps stay in a row below.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full"><svg class="i"><use href="#i-back"/></svg><i class="av" style="width:8cqw"></i><span class="nm">Name<small>online</small></span><span class="fx"></span><svg class="i"><use href="#i-more"/></svg></div>
+              <div class="thread">
+                <span class="bub me">Hello!</span>
+                <span class="bub me">Check this out</span>
+                <div class="pcard"><i class="x"></i><span class="btn-w"><svg class="i s"><use href="#i-cam"/></svg>Photo search</span>
+                  <i class="call" style="left:-4cqw;top:8cqw">5</i><i class="call" style="left:-4cqw;bottom:1.6cqw">6</i></div>
+                <span class="bub">Sure!</span>
+                <span class="bub">This looks amazing</span>
+              </div>
+              <div class="compose full"><div class="in">Type a message</div><svg class="i"><use href="#i-img"/></svg><span class="send"><svg class="i"><use href="#i-send"/></svg></span></div>
+            </div></div>
+            <figcaption><b>Chat</b><span class="cn">5</span>Photos and products show up big in the thread. <span class="cn">6</span>Photo search turns a photo into products.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full nb"><svg class="i"><use href="#i-back"/></svg><span class="fx"></span><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-bag"/></svg></div>
+              <div class="thumb"><i class="x"></i><i class="call" style="right:-9cqw;top:2cqw">7</i></div>
+              <div class="g2">
+                <div><i class="x sq"></i><i class="q d" style="width:60%"></i><i class="q" style="width:85%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:55%"></i><i class="q" style="width:80%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:65%"></i></div>
+                <div><i class="x sq"></i><i class="q d" style="width:50%"></i></div>
+              </div>
+              <div class="fx"></div>
+              <div class="foot full"><span><svg class="i s"><use href="#i-sort"/></svg>Sort</span><span><svg class="i s"><use href="#i-filter"/></svg>Filter</span></div>
+            </div></div>
+            <figcaption><b>Photo search</b><span class="cn">7</span>The shared photo stays pinned on top, with similar products below.</figcaption>
+          </figure>
+
+          <figure class="wf rv">
+            <div class="dev"><div class="scr">
+              <div class="st"><span>9:41</span></div>
+              <div class="bar full"><svg class="i"><use href="#i-back"/></svg><div class="in" style="flex:1;height:8.4cqw"><svg class="i s"><use href="#i-search"/></svg>Search chats</div></div>
+              <div class="msgs">
+                <div class="row new"><i class="av"></i><span class="col"><i class="q d" style="width:45%"></i><i class="q" style="width:70%"></i></span><small>10:27</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:55%"></i><i class="q" style="width:60%"></i></span><small>10:20</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:40%"></i><i class="q" style="width:75%"></i></span><small>09:58</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:60%"></i><i class="q" style="width:50%"></i></span><small>09:41</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:50%"></i><i class="q" style="width:65%"></i></span><small>Mon</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:35%"></i><i class="q" style="width:70%"></i></span><small>Sun</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:55%"></i><i class="q" style="width:55%"></i></span><small>Sat</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:45%"></i><i class="q" style="width:62%"></i></span><small>Fri</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:58%"></i><i class="q" style="width:48%"></i></span><small>Thu</small></div>
+                <div class="row"><i class="av"></i><span class="col"><i class="q d" style="width:40%"></i><i class="q" style="width:70%"></i></span><small>Wed</small></div>
+              </div>
+            </div></div>
+            <figcaption><b>Messages</b>Every conversation in one list, with unread chats on top.</figcaption>
+          </figure>
+
+        </div>
+        <p class="wf-hint">Swipe to see all seven screens →</p>
+      </section>
+
+      <!-- ================= DECISIONS ================= -->
+      <section class="sec" id="decisions">
+        <div class="lab rv"><span>Key decisions</span><span class="n">(06)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Small additions,</span> not a new app inside the app.</h2>
+          <p class="body-l rv">Chat had to feel like part of Myntra. So I added to screens people already know instead of building a separate social space.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card dz rv">
+            <div class="shot"><img src="assets/case-studies/myntra/d-home.jpg" width="570" height="500" alt="Home top bar with bell, wishlist and a chat icon showing 2 unread."></div>
+            <div class="txt"><span class="k">01 · Entry point</span><h3 class="h3">A door on the home screen</h3><p class="small">Chat lives in the top bar, beside notifications and wishlist. A small count shows new messages without shouting over the shopping.</p></div>
+          </div>
+          <div class="card dz rv">
+            <div class="shot"><img src="assets/case-studies/myntra/d-share.jpg" width="590" height="540" alt="Share sheet with friends listed above a row of social apps."></div>
+            <div class="txt"><span class="k">02 · Sharing</span><h3 class="h3">Friends before apps</h3><p class="small">The share sheet leads with people you know on Myntra. WhatsApp, Instagram and the rest stay one row below, so nothing is taken away.</p></div>
+          </div>
+          <div class="card dz rv">
+            <div class="shot"><img src="assets/case-studies/myntra/d-chat.jpg" width="590" height="520" alt="A large photo inside the chat with a Photo search button."></div>
+            <div class="txt"><span class="k">03 · Conversation</span><h3 class="h3">Keep the product the hero</h3><p class="small">Photos and products appear large in the thread, with read receipts, so the chat stays about the thing you’re deciding on.</p></div>
+          </div>
+          <div class="card dz rv">
+            <div class="shot"><img src="assets/case-studies/myntra/d-photo.jpg" width="570" height="500" alt="Photo search results with the shared photo pinned on top."></div>
+            <div class="txt"><span class="k">04 · Discovery</span><h3 class="h3">From a photo to the shelf</h3><p class="small">Like something in a friend’s photo? Photo search finds it, or something close, on Myntra, right from the chat.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FINAL ================= -->
+      <section class="sec" id="final">
+        <div class="lab rv"><span>Final design</span><span class="n">(07)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">In Myntra’s look,</span> from share to bag.</h2>
+          <p class="body-l rv">The final screens follow Myntra’s existing patterns, colours and type, so the new parts feel like they were always there.</p>
+        </div>
+        <p class="moments-lab rv" style="margin-top:clamp(28px,4vw,48px)">Browse and share</p>
+        <div class="phones blush">
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/home.jpg" width="590" height="1276" alt="Home screen with chat icon and unread badge." loading="lazy"></div><figcaption><b>Home</b>Chat sits beside wishlist</figcaption></figure>
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/listing.jpg" width="590" height="1276" alt="Product listing grid for men." loading="lazy"></div><figcaption><b>Product listing</b>Browse as usual</figcaption></figure>
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/pdp.jpg" width="590" height="1276" alt="Product page with share button." loading="lazy"></div><figcaption><b>Product page</b>Share from the photo</figcaption></figure>
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/share.jpg" width="590" height="1276" alt="Share sheet with friends and social apps." loading="lazy"></div><figcaption><b>Share sheet</b>Friends first, apps below</figcaption></figure>
+        </div>
+        <p class="moments-lab rv">Talk and find more</p>
+        <div class="phones dark c3">
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/chat.jpg" width="590" height="1276" alt="Chat thread with a shared photo." loading="lazy"></div><figcaption><b>Chat</b>Photos, products, read receipts</figcaption></figure>
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/photo.jpg" width="590" height="1276" alt="Photo search results." loading="lazy"></div><figcaption><b>Photo search</b>Similar products, from a photo</figcaption></figure>
+          <figure class="phone rv"><div class="scr"><img src="assets/case-studies/myntra/messages.jpg" width="590" height="1276" alt="List of all chats." loading="lazy"></div><figcaption><b>Messages</b>Every chat in one place</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- ================= WHY ================= -->
+      <section class="sec" id="why">
+        <div class="lab rv"><span>Why it matters</span><span class="n">(08)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">Good for shoppers,</span> good for Myntra.</h2>
+          <p class="body-l rv">This is a concept, so there are no results to show. These are the bets I’d make, and how I’d know if they worked.</p>
+        </div>
+        <div class="grid g4 bets">
+          <div class="card bet rv"><span class="k">Engagement</span><h3 class="h3">More time in the app</h3><p class="small">The conversation happens on Myntra, not somewhere else.</p><div class="meas"><span><b>I’d measure</b>Chats started per 100 sessions</span></div></div>
+          <div class="card bet rv"><span class="k">Conversion</span><h3 class="h3">Surer, faster decisions</h3><p class="small">A friend’s yes is one tap from Add to bag.</p><div class="meas"><span><b>I’d measure</b>Bag adds from shared products</span></div></div>
+          <div class="card bet rv"><span class="k">Referrals</span><h3 class="h3">Friends bring friends</h3><p class="small">Every share is a small invite to shop on Myntra.</p><div class="meas"><span><b>I’d measure</b>New sign-ups from shared links</span></div></div>
+          <div class="card bet rv"><span class="k">Retention</span><h3 class="h3">A reason to come back</h3><p class="small">An unread message brings people back to the app.</p><div class="meas"><span><b>I’d measure</b>30-day return rate, chatters vs. others</span></div></div>
+        </div>
+      </section>
+
+      <!-- ================= NEXT ================= -->
+      <section class="sec" id="next">
+        <div class="lab rv"><span>Next and learnings</span><span class="n">(09)</span></div>
+        <div class="head">
+          <h2 class="h2 rv"><span class="g">If I took it further,</span> here’s where I’d go.</h2>
+          <p class="body-l rv">A month is enough to shape an idea, not to prove it. These are the next steps, and what the project taught me.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card rv">
+            <div class="lab"><span>Next steps</span></div>
+            <div class="ship"><i>→</i><p class="body"><b>Test with real shoppers.</b> Ask five people to share a product and decide with a friend, and watch where they get stuck.</p></div>
+            <div class="ship"><i>→</i><p class="body"><b>Safety first.</b> Who can message me, block and report, and mute, before anything ships.</p></div>
+            <div class="ship"><i>→</i><p class="body"><b>Group chats.</b> Shopping together for a wedding, a trip or a festival.</p></div>
+            <div class="ship"><i>→</i><p class="body"><b>Quick polls.</b> Let friends vote between two options in one tap.</p></div>
+          </div>
+          <div class="card sand rv">
+            <div class="lab"><span>What I learned</span></div>
+            <div class="ship"><i>✓</i><p class="body"><b>Start from a real moment.</b> A small, everyday annoyance made the problem easy to explain and to design for.</p></div>
+            <div class="ship"><i>✓</i><p class="body"><b>Add, don’t take away.</b> Friends come first in the share sheet, but the other apps are still there.</p></div>
+            <div class="ship"><i>✓</i><p class="body"><b>Borrow what people know.</b> The chat works like the messaging apps people already use, so there’s nothing new to learn.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="end rv">
+        <span class="wm" aria-hidden="true">chat</span>
+        <h2 class="h2"><span class="g">Thanks for reading.</span> Feedback welcome.</h2>
+        <div class="hero-btns" style="position:relative">
+          <a class="btn pink" href="index.html#contact">Get in touch</a>
+          <a class="btn line" href="https://www.figma.com/proto/U8pNwHG9YQuSAjtZ80BBlj/Myntra-P-P-Chat?page-id=2%3A7&amp;type=design&amp;node-id=328-8294&amp;viewport=278%2C605%2C0.14&amp;t=zZWf0e6cyvkGj9Js-1&amp;scaling=scale-down&amp;mode=design" target="_blank" rel="noopener">View prototype ↗</a>
+          <a class="btn line" href="index.html#stack">← All work</a>
+        </div>
+        <p class="note">A personal concept study. Myntra and its brand belong to their owners. I’m not affiliated with Myntra.</p>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  (() => {
+    const els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+  })();
+</script>
+</body>
+</html>
