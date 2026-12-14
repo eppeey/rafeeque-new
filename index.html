@@ -513,6 +513,21 @@
     .tab-label b{font-size:14px}
     .rail{display:none}
   }
+  /* phones: no folder-stack interaction — the case studies are plain cards in a list (nothing sticky, nothing animated) */
+  @media (max-width:767px){
+    :root{--r:18px}
+    .stack{perspective:none;padding-bottom:10vh}
+    .folder{position:relative;top:auto;height:auto;padding-top:var(--tab-h);will-change:auto;transform:none!important;pointer-events:auto;cursor:pointer}
+    .folder .glass{-webkit-backdrop-filter:none;backdrop-filter:none}   /* tinted cards are opaque: the blur was invisible but costly */
+    .inner{position:relative;inset:auto;opacity:1}
+    .stack .copy > *,.stack .phones{transform:none}
+    .gap{height:28px} .gap.hold{height:0}
+    /* artwork keeps the desktop frame's proportions, so every phone is a scaled copy of its desktop self (sizes in cqw of the frame) */
+    .frame.full{aspect-ratio:507/482;container-type:inline-size;margin:16px 22px 22px}
+    .ph{border-width:.99cqw;border-radius:5.92cqw} .ph img{border-radius:4.93cqw}
+    .ph-c{border-radius:7.1cqw} .ph-c img{border-radius:6.11cqw}
+    .ph.pr{border-width:.99cqw;border-radius:3.55cqw} .ph.pr img{border-radius:2.56cqw}
+  }
   @media (max-height:640px) and (min-width:861px){ .plate .canvas .big{font-size:18px} .copy p{display:none} }
   @media (prefers-reduced-motion:reduce){
     .cloud{animation-play-state:paused}
@@ -1944,7 +1959,7 @@
     label.setAttribute('role', 'button'); label.tabIndex = 0; label.setAttribute('aria-label', `Go to ${f.dataset.label}`);
     label.innerHTML = `<b>\u2726 ${String(i + 1).padStart(2, '0')}</b><span class="nm">${f.dataset.label}</span>`;
     f.prepend(svg); f.prepend(glass); f.append(label);
-    f._parts = { glass, paths: svg.querySelectorAll('path:not([fill="none"]), path[fill="none"]'), label };
+    f._parts = { glass, paths: svg.querySelectorAll('path:not([fill="none"]), path[fill="none"]'), label, fx: svg.querySelectorAll('mask, filter, mask > rect') };
   });
 
   // Folder silhouette: a polygon whose every corner (tab top, both shoulder bends, body) is filleted with one radius
@@ -1979,19 +1994,24 @@
     const cs = getComputedStyle(document.documentElement);
     const th = parseFloat(cs.getPropertyValue('--tab-h'));
     const r = parseFloat(cs.getPropertyValue('--r'));
-    const n = folders.length, small = W < 700;
+    const n = folders.length, small = W < 700, flat = phone.matches;
     const sh = small ? 20 : 44;                            // wider shoulders leave room for smooth fillets
     // tabs sit next to each other on one line; each new folder's tab is to the right of the last
-    const tw = Math.floor(Math.min(230, (W - n * sh - 24) / n));
-    const tx = i * (tw + sh);
+    // (phones: cards are a plain list, so every tab sits on the left and shows its name)
+    const tw = flat ? Math.floor(Math.min(170, W - 2 * sh - 24)) : Math.floor(Math.min(230, (W - n * sh - 24) / n));
+    const tx = flat ? 0 : i * (tw + sh);
+    // phones: shrink the shadow's offscreen paint area from 4000x3000 to the card itself (desktop keeps the original)
+    const reg = flat ? [-120, -120, W + 240, H + 240] : [-400, -400, 4000, 3000];
+    f._parts.fx.forEach(el => ['x', 'y', 'width', 'height'].forEach((k, q) => el.setAttribute(k, reg[q])));
     const d = folderPath(W, H, tx, tw, th, r, sh);
     f._parts.glass.style.setProperty('--shape', `path('${d}')`);
     f._parts.paths.forEach(p => p.setAttribute('d', d));
     const lb = f._parts.label;
     lb.style.left = tx + 'px'; lb.style.width = tw + 'px';
-    lb.classList.toggle('compact', tw < 160);
+    lb.classList.toggle('compact', !flat && tw < 160);
   }
 
+  const phone = matchMedia('(max-width: 767px)');        // phones get a plain card list instead of the folder stack
   // spacers between folders + a short hold after the last one docks
   folders.forEach((f, i) => {
     const g = document.createElement('div');
@@ -2035,12 +2055,18 @@
   const smooth = t => t * t * (3 - 2 * t);
   const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
   const state = folders.map(() => ({ settle: spring(), depth: spring(), docked: false }));
-  let first = true, lastT = 0, lastY = scrollY, vel = 0;
+  let first = true, lastT = 0, lastY = scrollY, vel = 0, flatSet = false;
 
   function frame(t) {
     const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 1 / 60); lastT = t;
     const sy = scrollY, vh = L.vh;
     vel += ((sy - lastY) / Math.max(dt, 1 / 240) - vel) * 0.2; lastY = sy;
+    if (phone.matches) {                                   // phones: static cards, set once, no per-frame work
+      if (!flatSet) { folders.forEach(f => { f.style.transform = ''; f.style.setProperty('--settle', '1'); f.style.setProperty('--show', '1'); f.classList.remove('buried'); }); flatSet = true; }
+      if (!reduce) sky.style.setProperty('--sky', (-Math.min(sy * 0.012, 40)).toFixed(2) + 'px');
+      return;
+    }
+    if (flatSet) { flatSet = false; first = true; }
     const raw = folders.map((_, i) => {
       const dist = L.origin[i] - sy - L.stick[i];          // px until this folder docks
       return clamp(1 - dist / (vh * 0.95), 0, 1);
@@ -2197,16 +2223,18 @@
   folders.forEach((f, i) => {
     f.addEventListener('click', e => {
       if (e.target.closest('a,button')) return;               // keep the card's own link working
+      if (phone.matches && f.dataset.href) { location.href = f.dataset.href; return; }  // phones: a tap opens the case study
       if (f.dataset.href && f.classList.contains('current')) { location.href = f.dataset.href; return; }  // front card with a page: open it
       goTo(i);
     });
     f._parts.label.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(i); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (phone.matches && f.dataset.href) location.href = f.dataset.href; else goTo(i); }
     });
   });
   ticks.forEach((t, i) => t.addEventListener('click', () => goTo(i)));
   // mark the folder currently on top so it doesn't show a pointer cursor
   setInterval(() => {
+    if (phone.matches) return;
     let top = -1; folders.forEach((_, i) => { if (scrollY >= dockY(i) - L.vh * 0.5) top = i; });
     folders.forEach((f, i) => f.classList.toggle('current', i === top));
   }, 200);
